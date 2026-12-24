@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Off Market Estates — Immobili riservati nel mondo</title>
-<meta name="description" content="Immobili off-market in Italia e nel mondo: vendita e ricerca riservata per privati e professionisti.">
+<title>Off Market Estates — Immobili riservati in Italia, Europa e nel mondo</title>
+<meta name="description" content="Immobili off-market in Italia, in Europa e nel resto del mondo: vendita e ricerca riservata per privati e professionisti.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -151,8 +151,29 @@
   .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--ivory);border-radius:10px;padding:13px 14px;font:inherit;font-size:15px;color:var(--ink);outline:none;transition:.2s}
   .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);background:#fff}
   .field textarea{min-height:110px;resize:vertical}
-  .pro-only{display:none}
-  form.is-pro .pro-only{display:block}
+  fieldset{border:0;padding:0;margin:0;min-width:0}
+  .pro-only,.prop-only,.priv-only,.pro-only-inline{display:none}
+  form.is-pro .pro-only, form.is-pro .pro-only-inline{display:block}
+  form.is-prop .prop-only{display:block}
+  form:not(.is-prop) .search-only{display:block}
+  form.is-prop .search-only{display:none}
+  form:not(.is-pro) .priv-only{display:block}
+  .fs-title{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);font-weight:600;margin:22px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+  .row.row3{grid-template-columns:repeat(3,1fr)}
+  .row4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opts input{display:none}
+  .opts label{display:inline-block;margin:0;border:1px solid var(--line);background:var(--ivory);border-radius:999px;padding:9px 15px;font-size:13.5px;color:var(--ink);cursor:pointer;transition:.2s}
+  .opts input:checked + label{background:var(--green);border-color:var(--green);color:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{display:flex;align-items:center;gap:7px;margin:0;border:1px solid var(--line);background:var(--ivory);border-radius:999px;padding:8px 14px;font-size:13.5px;color:var(--ink);cursor:pointer}
+  .chips label{white-space:nowrap}
+  .field .chips input{width:auto;padding:0;margin:0;accent-color:var(--green)}
+  .money{position:relative}
+  .money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px}
+  .field .money input{padding-left:30px}
+  .field label .req{color:var(--brass)}
+  .hint{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 16px}
   .check{display:flex;gap:10px;font-size:13px;color:var(--muted);margin:6px 0 22px;align-items:flex-start}
   .check input{margin-top:4px;accent-color:var(--green)}
   form .btn{width:100%;justify-content:center}
@@ -194,6 +215,8 @@
     .foot-grid{grid-template-columns:1fr 1fr}
   }
   @media (max-width:760px){
+    .row.row3{grid-template-columns:1fr}
+    .row4{grid-template-columns:1fr 1fr}
     section{padding:72px 0}
     .menu{position:fixed;inset:76px 0 auto 0;background:var(--ivory);flex-direction:column;align-items:flex-start;padding:24px;gap:18px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:.3s}
     .menu.open{transform:none}
@@ -233,7 +256,7 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow" data-i18n="hero_eyebrow">Real estate riservato · Italia e mondo</div>
+      <div class="eyebrow" data-i18n="hero_eyebrow">Real estate riservato · Italia · Europa · Mondo</div>
       <h1 data-i18n-html="hero_title">Gli immobili migliori <em>non sono</em> sui portali.</h1>
       <p class="lead" data-i18n="hero_lead">Una rete discreta che mette in contatto proprietari, acquirenti e professionisti per compravendite e locazioni lontano dalla pubblicità. Nessun annuncio pubblico, solo richieste qualificate.</p>
       <div class="hero-cta">
@@ -273,7 +296,7 @@
     </div>
     <div class="pillar">
       <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
-      <div><b data-i18n="p3_t">Internazionale</b><span data-i18n="p3_d">Immobili in tutto il mondo</span></div>
+      <div><b data-i18n="p3_t">Tre aree</b><span data-i18n="p3_d">Italia, Europa e resto del mondo</span></div>
     </div>
     <div class="pillar">
       <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/></svg></div>
@@ -335,7 +358,7 @@
           <li data-i18n="pro_1">Condivisione di incarichi off-market</li>
           <li data-i18n="pro_2">Richieste di clienti acquirenti</li>
           <li data-i18n="pro_3">Accordi di collaborazione chiari</li>
-          <li data-i18n="pro_4">Rete in Italia, Europa e Medio Oriente</li>
+          <li data-i18n="pro_4">Rete di agenzie in Italia, Europa e nel mondo</li>
         </ul>
         <a href="#contatti" class="btn btn-light" data-type="pro" data-i18n="pro_cta">Accesso professionisti</a>
       </div>
@@ -356,7 +379,8 @@
       <button class="chip" data-f="sale" data-i18n="f_sale">Vendita</button>
       <button class="chip" data-f="rent" data-i18n="f_rent">Locazione</button>
       <button class="chip" data-f="it" data-i18n="f_it">Italia</button>
-      <button class="chip" data-f="int" data-i18n="f_int">Estero</button>
+      <button class="chip" data-f="eu" data-i18n="f_eu">Europa</button>
+      <button class="chip" data-f="world" data-i18n="f_world">Resto del mondo</button>
     </div>
     <div class="grid-list" id="grid"></div>
     <p class="list-note" data-i18n="list_note">Molte altre opportunità non vengono mostrate nemmeno in questa forma. Inviaci la tua ricerca.</p>
@@ -400,50 +424,195 @@
         <input type="radio" name="intent" id="i-prop" value="propose"><label for="i-prop" data-i18n="fi_prop">Propongo un immobile</label>
       </div>
 
+      <!-- ===== CONTATTO (tutti) ===== -->
+      <div class="fs-title" data-i18n="fs_contact">I tuoi dati</div>
       <div class="row">
         <div class="field"><label data-i18n="fl_name">Nome e cognome</label><input type="text" name="name" required></div>
         <div class="field"><label data-i18n="fl_phone">Telefono / WhatsApp</label><input type="tel" name="phone"></div>
       </div>
       <div class="field"><label>Email</label><input type="email" name="email" required></div>
 
-      <div class="field pro-only"><label data-i18n="fl_company">Agenzia / società</label><input type="text" name="company"></div>
+      <fieldset class="pro-only">
+        <div class="row">
+          <div class="field"><label data-i18n="fl_company">Agenzia / società</label><input type="text" name="company" required></div>
+          <div class="field"><label data-i18n="fl_vat">Partita IVA / n. iscrizione</label><input type="text" name="vat"></div>
+        </div>
+        <div class="field"><label data-i18n="fl_web">Sito web agenzia</label><input type="url" name="website" placeholder="https://"></div>
+      </fieldset>
 
-      <div class="row">
-        <div class="field"><label data-i18n="fl_where">Località / Paese</label><input type="text" name="location"></div>
-        <div class="field">
-          <label data-i18n="fl_type">Tipologia</label>
-          <select name="type">
-            <option data-i18n="t_apt">Appartamento</option>
-            <option data-i18n="t_pent">Attico</option>
-            <option data-i18n="t_villa">Villa</option>
-            <option data-i18n="t_estate">Tenuta / Casale</option>
-            <option data-i18n="t_comm">Commerciale</option>
-            <option data-i18n="t_hotel">Hotel / Struttura ricettiva</option>
-            <option data-i18n="t_build">Palazzo / Cielo-terra</option>
-            <option data-i18n="t_land">Terreno</option>
-          </select>
+      <!-- ===== CERCO ===== -->
+      <fieldset class="search-only">
+        <div class="fs-title" data-i18n="fs_search">Cosa cerchi</div>
+        <div class="row">
+          <div class="field"><label data-i18n="fl_deal">Operazione</label>
+            <select name="s_deal"><option value="" disabled selected data-i18n="choose">Seleziona…</option><option data-i18n="d_buy">Acquisto</option><option data-i18n="d_rent_s">Locazione</option></select>
+          </div>
+          <div class="field"><label data-i18n="fl_type">Tipologia</label>
+            <select name="s_type">
+              <option value="" disabled selected data-i18n="choose">Seleziona…</option>
+              <option data-i18n="t_apt">Appartamento / Attico</option><option data-i18n="t_villa">Villa / Casa</option><option data-i18n="t_estate">Tenuta / Casale</option>
+              <option data-i18n="t_office">Ufficio</option><option data-i18n="t_shop">Negozio</option><option data-i18n="t_warehouse">Capannone / Commerciale</option><option data-i18n="t_hotel">Hotel</option>
+              <option data-i18n="t_build">Palazzo cielo-terra</option><option data-i18n="t_land">Terreno</option><option data-i18n="t_business">Attività</option><option>NPL</option>
+            </select>
+          </div>
         </div>
-      </div>
-      <div class="row">
-        <div class="field">
-          <label data-i18n="fl_deal">Operazione</label>
-          <select name="deal">
-            <option data-i18n="d_sale">Vendita</option>
-            <option data-i18n="d_rent">Locazione</option>
-          </select>
+        <div class="row">
+          <div class="field"><label data-i18n="fl_area">Area</label><select name="s_area"><option value="" disabled selected data-i18n="choose">Seleziona…</option><option data-i18n="ar_it">Italia</option><option data-i18n="ar_eu">Europa</option><option data-i18n="ar_world">Resto del mondo</option></select></div>
+          <div class="field"><label data-i18n="fl_where">Località / Paese</label><input type="text" name="s_location"></div>
         </div>
-        <div class="field">
-          <label data-i18n="fl_budget">Budget / valore indicativo</label>
-          <select name="budget">
-            <option>&lt; € 500.000</option>
-            <option>€ 500.000 – 1.000.000</option>
-            <option>€ 1 – 3 M</option>
-            <option>€ 3 – 10 M</option>
-            <option>&gt; € 10 M</option>
-          </select>
+        <div class="row row3">
+          <div class="field"><label data-i18n="fl_budget">Budget massimo</label><div class="money"><span>€</span><input type="text" inputmode="numeric" name="s_budget" class="eur"></div></div>
+          <div class="field"><label data-i18n="fl_size_min">Superficie minima m²</label><input type="number" name="s_sqm" min="0"></div>
+          <div class="field"><label data-i18n="fl_when">Tempistica</label>
+            <select name="s_when"><option value="" disabled selected data-i18n="choose">Seleziona…</option><option data-i18n="w_now">Subito</option><option data-i18n="w_6">Entro 6 mesi</option><option data-i18n="w_12">Entro 12 mesi</option><option data-i18n="w_later">Oltre 12 mesi</option></select>
+          </div>
         </div>
-      </div>
-      <div class="field"><label data-i18n="fl_msg">Messaggio</label><textarea name="message"></textarea></div>
+
+        <!-- Ricerca PRIVATO -->
+        <fieldset class="priv-only">
+          <div class="field"><label data-i18n="q_assisted">Sei già seguito da un professionista (agente o advisor)?</label>
+            <div class="opts">
+              <input type="radio" name="s_assisted" id="as1" value="si"><label for="as1" data-i18n="yes">Sì</label>
+              <input type="radio" name="s_assisted" id="as2" value="no"><label for="as2" data-i18n="no">No</label>
+            </div>
+          </div>
+          <div class="field"><label data-i18n="q_net_priv_s">Accetti la collaborazione di agenzie affiliate e selezionate del nostro network?</label>
+            <div class="opts">
+              <input type="radio" name="s_agoffers" id="ao1" value="si"><label for="ao1" data-i18n="yes">Sì</label>
+              <input type="radio" name="s_agoffers" id="ao2" value="no"><label for="ao2" data-i18n="no">No</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Ricerca AGENZIA -->
+        <fieldset class="pro-only">
+          <div class="field"><label data-i18n="fl_for_client">La ricerca è per un tuo cliente?</label>
+            <div class="opts">
+              <input type="radio" name="s_client" id="sc1" value="si"><label for="sc1" data-i18n="yes">Sì</label>
+              <input type="radio" name="s_client" id="sc2" value="no"><label for="sc2" data-i18n="no_self">No, per me / la società</label>
+            </div>
+          </div>
+          <div class="field"><label data-i18n="q_cobroke_s">Accetti la collaborazione di altre agenzie del network che hanno l'immobile adatto?</label>
+            <div class="opts">
+              <input type="radio" name="s_cobroke" id="sb1" value="si"><label for="sb1" data-i18n="yes">Sì</label>
+              <input type="radio" name="s_cobroke" id="sb3" value="no"><label for="sb3" data-i18n="no">No</label>
+            </div>
+          </div>
+        </fieldset>
+      </fieldset>
+
+      <!-- ===== PROPONGO ===== -->
+      <fieldset class="prop-only">
+        <div class="fs-title" data-i18n="fs_prop">L'immobile</div>
+        <div class="row">
+          <div class="field"><label data-i18n="fl_deal">Operazione</label>
+            <select name="p_deal"><option value="" disabled selected data-i18n="choose">Seleziona…</option><option data-i18n="d_sale">Vendita</option><option data-i18n="d_rent">Locazione</option></select>
+          </div>
+          <div class="field"><label data-i18n="fl_type">Tipologia</label>
+            <select name="p_type">
+              <option value="" disabled selected data-i18n="choose">Seleziona…</option>
+              <option data-i18n="t_apt">Appartamento / Attico</option><option data-i18n="t_villa">Villa / Casa</option><option data-i18n="t_estate">Tenuta / Casale</option>
+              <option data-i18n="t_office">Ufficio</option><option data-i18n="t_shop">Negozio</option><option data-i18n="t_warehouse">Capannone / Commerciale</option><option data-i18n="t_hotel">Hotel</option>
+              <option data-i18n="t_build">Palazzo cielo-terra</option><option data-i18n="t_land">Terreno</option><option data-i18n="t_business">Attività</option><option>NPL</option>
+            </select>
+          </div>
+        </div>
+        <div class="row row3">
+          <div class="field"><label data-i18n="fl_area">Area</label><select name="p_area"><option value="" disabled selected data-i18n="choose">Seleziona…</option><option data-i18n="ar_it">Italia</option><option data-i18n="ar_eu">Europa</option><option data-i18n="ar_world">Resto del mondo</option></select></div>
+          <div class="field"><label data-i18n="fl_country">Paese</label><input type="text" name="p_country" required></div>
+          <div class="field"><label data-i18n="fl_city">Città / zona</label><input type="text" name="p_city" required></div>
+        </div>
+        <div class="field"><label data-i18n="fl_address">Indirizzo (riservato, non verrà pubblicato)</label><input type="text" name="p_address"></div>
+        <div class="row4 rooms-row">
+          <div class="field"><label data-i18n="fl_sqm">Superficie m²</label><input type="number" name="p_sqm" min="0"></div>
+          <div class="field"><label data-i18n="fl_rooms">Locali</label><input type="number" name="p_rooms" min="0"></div>
+          <div class="field"><label data-i18n="fl_beds">Camere</label><input type="number" name="p_beds" min="0"></div>
+          <div class="field"><label data-i18n="fl_baths">Bagni</label><input type="number" name="p_baths" min="0"></div>
+        </div>
+        <div class="row">
+          <div class="field cond-field"><label data-i18n="fl_cond">Stato</label>
+            <select name="p_condition"><option value="" disabled selected data-i18n="choose">Seleziona…</option>
+              <option data-i18n="c_new">Nuovo</option><option data-i18n="c_reno">Ristrutturato</option><option data-i18n="c_good">Buono / abitabile</option><option data-i18n="c_torenovate">Da ristrutturare</option>
+            </select>
+          </div>
+          <div class="field"><label data-i18n="fl_avail">Disponibilità</label>
+            <select name="p_availability"><option value="" disabled selected data-i18n="choose">Seleziona…</option>
+              <option data-i18n="av_free">Libero</option><option data-i18n="av_rented">Affittato / a reddito</option><option data-i18n="av_owner">Occupato dal proprietario</option>
+            </select>
+          </div>
+        </div>
+        <div class="field feat-field"><label data-i18n="fl_features">Dotazioni (seleziona quelle presenti)</label>
+          <div class="chips">
+            <label><input type="checkbox" name="p_feat" value="ascensore"><span data-i18n="ft_lift">Ascensore</span></label>
+            <label><input type="checkbox" name="p_feat" value="terrazzo"><span data-i18n="ft_terrace">Terrazzo / balcone</span></label>
+            <label><input type="checkbox" name="p_feat" value="giardino"><span data-i18n="ft_garden">Giardino</span></label>
+            <label><input type="checkbox" name="p_feat" value="box"><span data-i18n="ft_garage">Box / posto auto</span></label>
+            <label><input type="checkbox" name="p_feat" value="piscina"><span data-i18n="ft_pool">Piscina</span></label>
+            <label><input type="checkbox" name="p_feat" value="vista"><span data-i18n="ft_view">Vista mare / panoramica</span></label>
+            <label><input type="checkbox" name="p_feat" value="arredato"><span data-i18n="ft_furn">Arredato</span></label>
+          </div>
+        </div>
+        <div class="field"><label data-i18n="fl_price">Prezzo richiesto / canone</label><div class="money"><span>€</span><input type="text" inputmode="numeric" name="p_price" class="eur"></div></div>
+
+        <!-- Domande per i PRIVATI -->
+        <fieldset class="priv-only">
+          <div class="fs-title" data-i18n="fs_terms">Condizioni</div>
+          <div class="field"><label data-i18n="q_owner">Sei il proprietario?</label>
+            <div class="opts">
+              <input type="radio" name="p_owner" id="ow1" value="proprietario" required><label for="ow1" data-i18n="ow_yes">Sì, proprietario</label>
+              <input type="radio" name="p_owner" id="ow2" value="delegato"><label for="ow2" data-i18n="ow_del">Delegato / familiare</label>
+            </div>
+          </div>
+          <div class="field"><label data-i18n="q_agency_now">L'immobile è già affidato ad agenzie?</label>
+            <div class="opts">
+              <input type="radio" name="p_mandate" id="md1" value="no" required><label for="md1" data-i18n="md_no">No</label>
+              <input type="radio" name="p_mandate" id="md2" value="non esclusiva"><label for="md2" data-i18n="md_nonex">Sì, non in esclusiva</label>
+              <input type="radio" name="p_mandate" id="md3" value="esclusiva"><label for="md3" data-i18n="md_ex">Sì, in esclusiva</label>
+            </div>
+          </div>
+          <div class="field"><label data-i18n="q_net_priv_p">Accetti la collaborazione di agenzie affiliate e selezionate del nostro network?</label>
+            <div class="opts">
+              <input type="radio" name="p_probuyer" id="pb1" value="si" required><label for="pb1" data-i18n="yes">Sì</label>
+              <input type="radio" name="p_probuyer" id="pb3" value="no"><label for="pb3" data-i18n="no">No</label>
+            </div>
+            <small class="hint" data-i18n="hint_net">Le agenzie del network sono profilate e selezionate: ti propongono solo clienti o immobili realmente in linea con la tua richiesta.</small>
+          </div>
+        </fieldset>
+
+        <!-- Domande per le AGENZIE -->
+        <fieldset class="pro-only">
+          <div class="fs-title" data-i18n="fs_mandate">Incarico e collaborazione</div>
+          <div class="row">
+            <div class="field"><label data-i18n="q_mandate_type">Tipo di incarico</label>
+              <select name="a_mandate"><option value="" disabled selected data-i18n="choose">Seleziona…</option>
+                <option data-i18n="mt_ex">Esclusiva</option><option data-i18n="mt_nonex">Non esclusiva</option><option data-i18n="mt_signal">Segnalazione / senza incarico scritto</option>
+              </select>
+            </div>
+            <div class="field"><label data-i18n="q_mandate_exp">Scadenza incarico</label><input type="date" name="a_mandate_exp"></div>
+          </div>
+          <div class="field"><label data-i18n="q_cobroke">Accetti la collaborazione di altre agenzie del network che hanno il cliente adatto?</label>
+            <div class="opts">
+              <input type="radio" name="a_cobroke" id="cb1" value="si" required><label for="cb1" data-i18n="yes">Sì</label>
+              <input type="radio" name="a_cobroke" id="cb3" value="no"><label for="cb3" data-i18n="no">No</label>
+            </div>
+          </div>
+          <div class="field"><label data-i18n="q_split">Ripartizione provvigioni proposta</label>
+            <select name="a_split"><option value="" disabled selected data-i18n="choose">Seleziona…</option>
+              <option data-i18n="sp_5050">50% / 50%</option><option data-i18n="sp_side">Ognuno sulla propria parte</option><option data-i18n="sp_tbd">Da concordare</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <div class="field"><label data-i18n="fl_visibility">Visibilità sul sito</label>
+          <div class="opts">
+            <input type="radio" name="p_visibility" id="vi1" value="scheda anonima" checked><label for="vi1" data-i18n="vi_anon">Scheda anonima (solo zona e tipologia)</label>
+            <input type="radio" name="p_visibility" id="vi2" value="nessuna"><label for="vi2" data-i18n="vi_none">Nessuna scheda, solo contatti riservati</label>
+          </div>
+        </div>
+        <small class="hint" data-i18n="hint_photos">Foto, planimetrie e documenti ti verranno richiesti dopo il primo contatto.</small>
+      </fieldset>
+
+      <div class="field"><label data-i18n="fl_msg">Note / descrizione</label><textarea name="message"></textarea></div>
       <label class="check"><input type="checkbox" required> <span data-i18n="fl_privacy">Acconsento al trattamento dei dati personali secondo l'informativa privacy.</span></label>
       <button class="btn btn-primary" type="submit" data-i18n="fl_send">Invia richiesta riservata</button>
       <div class="form-msg" id="formMsg" data-i18n="fl_ok">Grazie. La tua richiesta è stata ricevuta e verrà esaminata personalmente.</div>
@@ -462,7 +631,7 @@
       <details><summary data-i18n="q1">Cosa significa "off-market"?</summary><p data-i18n="a1">Sono immobili in vendita o in locazione che non vengono pubblicizzati sui portali o sui canali tradizionali. Le informazioni vengono condivise solo con persone selezionate.</p></details>
       <details><summary data-i18n="q2">Il mio immobile sarà visibile online?</summary><p data-i18n="a2">No. Al massimo può comparire una scheda anonima con zona generica e tipologia, solo se lo autorizzi. Foto e indirizzo restano riservati.</p></details>
       <details><summary data-i18n="q3">Sono un agente: posso collaborare?</summary><p data-i18n="a3">Sì. La piattaforma è aperta ai professionisti del settore. Dopo una breve verifica potrai condividere incarichi e richieste dei tuoi clienti.</p></details>
-      <details><summary data-i18n="q4">In quali paesi operate?</summary><p data-i18n="a4">In Italia e all'estero, senza limiti geografici, grazie a una rete di collaboratori internazionali.</p></details>
+      <details><summary data-i18n="q4">In quali paesi operate?</summary><p data-i18n="a4">Gli immobili sono suddivisi in tre aree: Italia, Europa e resto del mondo. Operiamo grazie a una rete di agenzie selezionate in ciascuna area.</p></details>
       <details><summary data-i18n="q5">Quanto costa inviare una richiesta?</summary><p data-i18n="a5">Inviare una richiesta è gratuito e senza impegno. Le condizioni vengono concordate solo in caso di effettivo interesse.</p></details>
     </div>
   </div>
@@ -477,7 +646,7 @@
           <div class="logo-mark">OM</div>
           <div class="logo-text">OFF MARKET<small>ESTATES</small></div>
         </div>
-        <p data-i18n="foot_lead">Immobili riservati per privati e professionisti, in Italia e nel mondo.</p>
+        <p data-i18n="foot_lead">Immobili riservati per privati e professionisti, in Italia, in Europa e nel resto del mondo.</p>
       </div>
       <div>
         <h4 data-i18n="foot_nav">Navigazione</h4>
@@ -506,7 +675,7 @@
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© <span id="year"></span> offmarketestates.it</span>
+      <span>© <span id="year"></span> offmarketestates.eu</span>
       <span data-i18n="foot_rights">Tutti i diritti riservati</span>
     </div>
   </div>
@@ -521,24 +690,50 @@
    ========================================================= */
 const LISTINGS = [
   { demo:true, deal:"sale", area:"it",  loc:{it:"Milano · Centro", en:"Milan · City centre"}, title:{it:"Attico con terrazzo", en:"Penthouse with terrace"}, beds:4, baths:3, price:{it:"Su richiesta", en:"On request"}, tone:"#D9CBB4" },
-  { demo:true, deal:"sale", area:"int", loc:{it:"Costa del Sol · Spagna", en:"Costa del Sol · Spain"}, title:{it:"Villa vista mare", en:"Sea-view villa"}, beds:5, baths:5, price:{it:"€ 3 – 5 M", en:"€ 3 – 5 M"}, tone:"#C8D3CB" },
+  { demo:true, deal:"sale", area:"eu", loc:{it:"Costa del Sol · Spagna", en:"Costa del Sol · Spain"}, title:{it:"Villa vista mare", en:"Sea-view villa"}, beds:5, baths:5, price:{it:"€ 3 – 5 M", en:"€ 3 – 5 M"}, tone:"#C8D3CB" },
   { demo:true, deal:"sale", area:"it",  loc:{it:"Toscana", en:"Tuscany"}, title:{it:"Tenuta storica", en:"Historic estate"}, beds:8, baths:7, price:{it:"Su richiesta", en:"On request"}, tone:"#D7C7A6" },
-  { demo:true, deal:"rent", area:"int", loc:{it:"Dubai · EAU", en:"Dubai · UAE"}, title:{it:"Residenza di lusso", en:"Luxury residence"}, beds:3, baths:4, price:{it:"Su richiesta", en:"On request"}, tone:"#E3D6C2" },
-  { demo:true, deal:"sale", area:"int", loc:{it:"Ibiza · Spagna", en:"Ibiza · Spain"}, title:{it:"Villa contemporanea", en:"Contemporary villa"}, beds:6, baths:6, price:{it:"€ 5 – 10 M", en:"€ 5 – 10 M"}, tone:"#CFDAD9" },
+  { demo:true, deal:"rent", area:"world", loc:{it:"Dubai · EAU", en:"Dubai · UAE"}, title:{it:"Residenza di lusso", en:"Luxury residence"}, beds:3, baths:4, price:{it:"Su richiesta", en:"On request"}, tone:"#E3D6C2" },
+  { demo:true, deal:"sale", area:"eu", loc:{it:"Ibiza · Spagna", en:"Ibiza · Spain"}, title:{it:"Villa contemporanea", en:"Contemporary villa"}, beds:6, baths:6, price:{it:"€ 5 – 10 M", en:"€ 5 – 10 M"}, tone:"#CFDAD9" },
   { demo:true, deal:"rent", area:"it",  loc:{it:"Roma · Centro storico", en:"Rome · Historic centre"}, title:{it:"Appartamento di rappresentanza", en:"Prestige apartment"}, beds:3, baths:2, price:{it:"Su richiesta", en:"On request"}, tone:"#DCCDB9" }
 ];
 
 /* ===================== TRADUZIONI ===================== */
 const EN = {
+  fl_area:"Area", ar_it:"Italy", ar_eu:"Europe", ar_world:"Rest of the world",
+  q_net_priv_s:"Do you accept collaboration with affiliated, selected agencies from our network?", q_net_priv_p:"Do you accept collaboration with affiliated, selected agencies from our network?",
+  hint_net:"Network agencies are profiled and selected: they only bring you clients or properties genuinely in line with your request.",
+  t_warehouse:"Warehouse / Commercial",
+  choose:"Select…", t_apt:"Apartment / Penthouse", t_villa:"Villa / House", t_office:"Office", t_shop:"Shop", t_hotel:"Hotel", t_build:"Entire building", t_business:"Business", t_estate:"Estate / Farmhouse", t_land:"Land",
+  d_buy:"Purchase", d_rent_s:"Rental", fl_budget:"Maximum budget", fl_size_min:"Minimum size m²", fl_when:"Timing", w_now:"Immediately", w_6:"Within 6 months", w_12:"Within 12 months", w_later:"Beyond 12 months",
+  q_pay:"How will you buy?", py_cash:"Own funds", py_mort:"Mortgage to be requested", py_ok:"Mortgage already approved", py_rent:"I'm looking to rent",
+  q_assisted:"Are you already assisted by a professional (agent or advisor)?", q_agency_offers:"Do you also accept proposals from agencies and professionals?", no_priv2:"No, private parties only",
+  no_self:"No, for myself / the company", q_search_mandate:"Do you have a search mandate signed by the client?", q_cobroke_s:"Do you accept collaboration from other network agencies that have a suitable property?",
+  fl_price:"Asking price / rent", fl_features:"Features (select those present)",
+  fs_contact:"Your details", fl_vat:"VAT / registration no.", fl_web:"Agency website", fs_search:"What you are looking for",
+  fl_for_client:"Is this search for a client of yours?", yes:"Yes", no:"No", maybe:"To be assessed case by case", no_priv:"No, private parties only",
+  fs_prop:"The property", fl_country:"Country", fl_city:"City / area", fl_address:"Address (confidential, never published)",
+  fl_sqm:"Size m²", fl_rooms:"Rooms", fl_beds:"Bedrooms", fl_baths:"Bathrooms", fl_cond:"Condition",
+  c_new:"New", c_reno:"Renovated", c_good:"Good / habitable", c_torenovate:"To renovate",
+  fl_avail:"Availability", av_free:"Vacant", av_rented:"Let / income-producing", av_owner:"Owner-occupied",
+  fl_features:"Features", ft_lift:"Lift", ft_terrace:"Terrace / balcony", ft_garden:"Garden", ft_garage:"Garage / parking", ft_pool:"Pool", ft_view:"Sea / panoramic view", ft_furn:"Furnished",
+  fl_price:"Asking price / rent (€)", fs_terms:"Terms", q_owner:"Are you the owner?", ow_yes:"Yes, owner", ow_del:"Representative / family member",
+  q_agency_now:"Is the property already listed with agencies?", md_no:"No", md_nonex:"Yes, non-exclusive", md_ex:"Yes, exclusive",
+  q_pro_buyer:"Do you also accept buyers or tenants assisted by a professional (agent or advisor)?",
+  hint_probuyer:"A buyer represented by a professional is often already qualified, with verified purchasing power.",
+  fs_mandate:"Mandate and collaboration", q_mandate_type:"Mandate type", mt_ex:"Exclusive", mt_nonex:"Non-exclusive", mt_signal:"Referral / no written mandate",
+  q_mandate_exp:"Mandate expiry", q_cobroke:"Do you accept collaboration from other network agencies that have a suitable client?",
+  q_split:"Proposed commission split", sp_5050:"50% / 50%", sp_side:"Each on its own side", sp_tbd:"To be agreed",
+  fl_visibility:"Visibility on the site", vi_anon:"Anonymous card (area and type only)", vi_none:"No card, confidential contacts only",
+  hint_photos:"Photos, floor plans and documents will be requested after the first contact.", fl_msg:"Notes / description", fl_budget:"Indicative budget",
   nav_how:"How it works", nav_props:"Private listings", nav_who:"Private clients & agents", nav_cta:"Send a request",
-  hero_eyebrow:"Private real estate · Italy and worldwide",
+  hero_eyebrow:"Private real estate · Italy · Europe · World",
   hero_title:"The finest properties <em>are not</em> on the portals.",
   hero_lead:"A discreet network connecting owners, buyers and professionals for sales and rentals away from advertising. No public listings, only qualified requests.",
   hero_cta1:"Submit a property", hero_cta2:"I'm looking for a property",
   hero_n1:"Full confidentiality", hero_n2:"Verified requests", hero_n3:"International network",
   hero_card_s:"Details shared on request only", hero_card_b:"Private access",
   p1_t:"Confidentiality", p1_d:"No data published online", p2_t:"Selection", p2_d:"Every request is verified",
-  p3_t:"International", p3_d:"Properties worldwide", p4_t:"Collaboration", p4_d:"Open to private clients and agents",
+  p3_t:"Three areas", p3_d:"Italy, Europe and rest of the world", p4_t:"Collaboration", p4_d:"Open to private clients and agents",
   how_eyebrow:"How it works", how_title:"Three steps, zero exposure",
   how_lead:"Properties are never fully published. Information is shared only among verified, genuinely interested parties.",
   s1_t:"Send your request", s1_d:"Submit a property or tell us what you are looking for: area, type, budget. It takes a few minutes.",
@@ -550,10 +745,10 @@ const EN = {
   priv_1:"Sell without public listings", priv_2:"Find properties not on the market", priv_3:"Contact with qualified buyers only", priv_4:"Private prestige rentals", priv_cta:"Private client access",
   pro_eyebrow:"Professionals", pro_title:"Agents, advisors and family offices",
   pro_lead:"A collaboration network to share confidential mandates and find the right buyer for your clients.",
-  pro_1:"Share off-market mandates", pro_2:"Buyer client requests", pro_3:"Clear co-brokerage agreements", pro_4:"Network across Italy, Europe and the Middle East", pro_cta:"Professional access",
+  pro_1:"Share off-market mandates", pro_2:"Buyer client requests", pro_3:"Clear co-brokerage agreements", pro_4:"Agency network in Italy, Europe and worldwide", pro_cta:"Professional access",
   list_eyebrow:"Private selection", list_title:"Some current opportunities",
   list_lead:"Essential information only. Photos, address and documents are shared after the request is verified.",
-  f_all:"All", f_sale:"Sale", f_rent:"Rental", f_it:"Italy", f_int:"Abroad",
+  f_all:"All", f_sale:"Sale", f_rent:"Rental", f_it:"Italy", f_eu:"Europe", f_world:"Rest of the world",
   list_note:"Many other opportunities are not shown even in this form. Send us your search.",
   band_eyebrow:"Have a property to submit?", band_title:"Make the most of it without putting it on display.",
   form_eyebrow:"Confidential request", form_title:"Tell us what you need",
@@ -561,17 +756,17 @@ const EN = {
   as_1:"Personal reply, not automated", as_2:"Your data and property are never published", as_3:"Non-disclosure agreement available on request",
   fw_priv:"I'm a private client", fw_pro:"I'm a professional", fi_search:"I'm looking", fi_prop:"I'm submitting",
   fl_name:"Full name", fl_phone:"Phone / WhatsApp", fl_company:"Agency / company", fl_where:"Location / Country", fl_type:"Property type",
-  t_apt:"Apartment", t_pent:"Penthouse", t_villa:"Villa", t_estate:"Estate / Farmhouse", t_comm:"Commercial", t_hotel:"Hotel / Hospitality", t_build:"Building", t_land:"Land",
-  fl_deal:"Transaction", d_sale:"Sale", d_rent:"Rental", fl_budget:"Indicative budget / value", fl_msg:"Message",
+  t_apt:"Apartment / Penthouse", t_pent:"Penthouse", t_villa:"Villa / House", t_estate:"Estate / Farmhouse", t_comm:"Commercial", t_hotel:"Hotel", t_build:"Entire building", t_land:"Land",
+  fl_deal:"Transaction", d_sale:"Sale", d_rent:"Rental",
   fl_privacy:"I consent to the processing of my personal data in accordance with the privacy policy.",
   fl_send:"Send confidential request", fl_ok:"Thank you. Your request has been received and will be reviewed personally.",
   faq_title:"Frequently asked questions",
   q1:"What does \"off-market\" mean?", a1:"Properties for sale or rent that are not advertised on portals or traditional channels. Information is shared only with selected people.",
   q2:"Will my property be visible online?", a2:"No. At most an anonymous card with a general area and type may appear, only with your consent. Photos and address remain confidential.",
   q3:"I'm an agent: can I collaborate?", a3:"Yes. The platform is open to industry professionals. After a short verification you can share mandates and your clients' requests.",
-  q4:"Which countries do you cover?", a4:"Italy and abroad, with no geographical limits, thanks to a network of international partners.",
+  q4:"Which countries do you cover?", a4:"Properties are grouped into three areas: Italy, Europe and the rest of the world. We work through a network of selected agencies in each area.",
   q5:"How much does it cost to send a request?", a5:"Sending a request is free and without obligation. Terms are agreed only in case of genuine interest.",
-  foot_lead:"Private real estate for individuals and professionals, in Italy and worldwide.",
+  foot_lead:"Private real estate for individuals and professionals, in Italy, Europe and the rest of the world.",
   foot_nav:"Navigation", foot_acc:"Access", foot_info:"Information", foot_terms:"Terms of use", foot_rights:"All rights reserved",
   card_veil:"Reserved", card_more:"Request details", card_beds:"bedrooms", card_baths:"bathrooms", demo:"Example",
   deal_sale:"Sale", deal_rent:"Rental"
@@ -628,20 +823,51 @@ document.getElementById("filters").addEventListener("click", e=>{
 
 /* ===================== FORM ===================== */
 const form = document.getElementById("reqForm");
-function syncPro(){ form.classList.toggle("is-pro", document.getElementById("w-pro").checked); }
-form.addEventListener("change", syncPro);
+function syncPro(){
+  const pro = document.getElementById("w-pro").checked, prop = document.getElementById("i-prop").checked;
+  form.classList.toggle("is-pro", pro);
+  form.classList.toggle("is-prop", prop);
+  // i campi nascosti non vengono validati né inviati
+  form.querySelectorAll("fieldset").forEach(fs=>{ fs.disabled = fs.getClientRects().length===0; });
+}
+form.addEventListener("change", e=>{ if(e.target.name==="who"||e.target.name==="intent") syncPro(); });
 document.addEventListener("click", e=>{
   const a = e.target.closest("[data-cta],[data-type]"); if(!a) return;
   if(a.dataset.cta) document.getElementById(a.dataset.cta==="propose" ? "i-prop" : "i-search").checked = true;
   if(a.dataset.type) document.getElementById(a.dataset.type==="pro" ? "w-pro" : "w-priv").checked = true;
   syncPro();
 });
+
+/* tutti i campi obbligatori (tranne le dotazioni) */
+form.querySelectorAll("input:not([type=checkbox]),select,textarea").forEach(el=>{ el.required = true; });
+form.querySelector('#reqForm .check input, .check input').required = true;
+const mandSel = form.querySelector('[name=a_mandate]'), mandExp = form.querySelector('[name=a_mandate_exp]');
+mandSel.addEventListener("change",()=>{ const sig = mandSel.selectedIndex===3; mandExp.required = !sig; mandExp.closest(".field").style.opacity = sig ? .4 : 1; });
+
+/* campi che dipendono dalla tipologia proposta */
+const pType = form.querySelector('[name=p_type]');
+const RESID = ["t_apt","t_villa","t_estate","t_build","t_hotel"];   // con locali / camere / bagni
+const NO_COND = ["t_land","t_business","NPL"];                       // senza stato e dotazioni
+function syncType(){
+  const k = pType.selectedOptions[0]?.dataset.i18n || pType.value;
+  const show = (sel, on) => form.querySelectorAll(sel).forEach(el=>{
+    el.style.display = on ? "" : "none";
+    el.querySelectorAll("input,select").forEach(i=>{ i.disabled = !on; });
+  });
+  show(".rooms-row", !k || RESID.includes(k));
+  show(".cond-field", !NO_COND.includes(k));
+  show(".feat-field", !NO_COND.includes(k));
+}
+pType.addEventListener("change", syncType);
+form.querySelectorAll("input.eur").forEach(el=>el.addEventListener("input",()=>{
+  const d = el.value.replace(/\D/g,""); el.value = d ? Number(d).toLocaleString("it-IT") : "";
+}));
 form.addEventListener("submit", e=>{
   e.preventDefault();
   if(!form.checkValidity()){ form.reportValidity(); return; }
   // TODO: collegare a servizio di invio (Formspree / database)
   document.getElementById("formMsg").style.display = "block";
-  form.reset(); syncPro();
+  form.reset(); syncPro(); syncType();
 });
 
 /* ===================== UI ===================== */
@@ -654,6 +880,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 let saved = "it"; try{ saved = localStorage.getItem("ome_lang") || (navigator.language||"it").slice(0,2); }catch(e){}
 applyLang(saved==="en" ? "en" : "it");
+syncPro();
 </script>
 </body>
 </html>
