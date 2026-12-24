@@ -67,10 +67,17 @@
   .hero-visual{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;
     background:
       linear-gradient(180deg,rgba(36,68,60,0) 60%,rgba(36,68,60,.35) 100%),
-      url('hero-offmarket.jpg') center top/cover,
+      url('hero-offmarket-multilingua.jpg') center top/cover,
       linear-gradient(160deg,#E9DFCF 0%,#CDBB9C 45%,#8FA597 100%);
     box-shadow:0 30px 60px -30px rgba(31,42,46,.35)}
   /* Sostituisci lo sfondo con una foto: background:url('img/hero.jpg') center/cover; */
+  /* Scritta sull'insegna: testo vero, cambia con la lingua. --u = 1 pixel della foto (1024x1024) */
+  .hero-visual{container-type:inline-size}
+  .hero-sign{--u:calc(100cqw / 819.2);position:absolute;left:0;right:0;top:calc(46 * var(--u));text-align:center;color:#fff;
+    text-transform:uppercase;font-weight:600;line-height:1.2;white-space:nowrap;
+    text-shadow:0 0 calc(3 * var(--u)) rgba(225,246,250,.9),0 0 calc(11 * var(--u)) rgba(160,215,225,.85)}
+  .hero-sign span{display:block;font-size:calc(35 * var(--u))}
+  .hero-sign span + span{font-size:calc(26 * var(--u))}
   .hero-visual .shape{position:absolute;inset:auto 0 0 0;height:46%;
     background:linear-gradient(180deg,transparent,rgba(31,42,46,.15)),
     repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 2px,transparent 2px 64px)}
@@ -210,6 +217,7 @@
   @media (max-width:980px){
     .hero-grid,.form-wrap,.aud-grid{grid-template-columns:1fr}
     .hero-visual{aspect-ratio:16/11}
+    .hero-sign{--u:calc(100cqw / 1024)}
     .pillars-grid{grid-template-columns:1fr 1fr}
     .steps,.grid-list{grid-template-columns:1fr 1fr}
     .foot-grid{grid-template-columns:1fr 1fr}
@@ -245,6 +253,7 @@
       <div class="lang">
         <button data-lang="it" class="active">IT</button>
         <button data-lang="en">EN</button>
+        <button data-lang="es">ES</button>
       </div>
       <a href="#contatti" class="btn btn-primary" data-i18n="nav_cta">Invia una richiesta</a>
     </nav>
@@ -270,6 +279,10 @@
       </div>
     </div>
     <div class="hero-visual">
+      <div class="hero-sign">
+        <span data-i18n="sign_1">Offerte immobiliari off market</span>
+        <span data-i18n="sign_2">- Esclusive e riservate -</span>
+      </div>
       <div class="hero-card">
         <div>
           <small data-i18n="hero_card_s">Dettagli visibili solo su richiesta</small>
@@ -689,16 +702,18 @@
    img: percorso foto opzionale (es. "img/villa1.jpg"); senza foto usa un colore
    ========================================================= */
 const LISTINGS = [
-  { demo:true, deal:"sale", area:"it",  loc:{it:"Milano · Centro", en:"Milan · City centre"}, title:{it:"Attico con terrazzo", en:"Penthouse with terrace"}, beds:4, baths:3, price:{it:"Su richiesta", en:"On request"}, tone:"#D9CBB4" },
-  { demo:true, deal:"sale", area:"eu", loc:{it:"Costa del Sol · Spagna", en:"Costa del Sol · Spain"}, title:{it:"Villa vista mare", en:"Sea-view villa"}, beds:5, baths:5, price:{it:"€ 3 – 5 M", en:"€ 3 – 5 M"}, tone:"#C8D3CB" },
-  { demo:true, deal:"sale", area:"it",  loc:{it:"Toscana", en:"Tuscany"}, title:{it:"Tenuta storica", en:"Historic estate"}, beds:8, baths:7, price:{it:"Su richiesta", en:"On request"}, tone:"#D7C7A6" },
-  { demo:true, deal:"rent", area:"world", loc:{it:"Dubai · EAU", en:"Dubai · UAE"}, title:{it:"Residenza di lusso", en:"Luxury residence"}, beds:3, baths:4, price:{it:"Su richiesta", en:"On request"}, tone:"#E3D6C2" },
-  { demo:true, deal:"sale", area:"eu", loc:{it:"Ibiza · Spagna", en:"Ibiza · Spain"}, title:{it:"Villa contemporanea", en:"Contemporary villa"}, beds:6, baths:6, price:{it:"€ 5 – 10 M", en:"€ 5 – 10 M"}, tone:"#CFDAD9" },
-  { demo:true, deal:"rent", area:"it",  loc:{it:"Roma · Centro storico", en:"Rome · Historic centre"}, title:{it:"Appartamento di rappresentanza", en:"Prestige apartment"}, beds:3, baths:2, price:{it:"Su richiesta", en:"On request"}, tone:"#DCCDB9" }
+  { demo:true, deal:"sale", area:"it",  loc:{it:"Milano · Centro", en:"Milan · City centre", es:"Milán · Centro"}, title:{it:"Attico con terrazzo", en:"Penthouse with terrace", es:"Ático con terraza"}, beds:4, baths:3, price:{it:"Su richiesta", en:"On request", es:"Bajo petición"}, tone:"#D9CBB4" },
+  { demo:true, deal:"sale", area:"eu", loc:{it:"Costa del Sol · Spagna", en:"Costa del Sol · Spain", es:"Costa del Sol · España"}, title:{it:"Villa vista mare", en:"Sea-view villa", es:"Villa con vistas al mar"}, beds:5, baths:5, price:{it:"€ 3 – 5 M", en:"€ 3 – 5 M", es:"€ 3 – 5 M"}, tone:"#C8D3CB" },
+  { demo:true, deal:"sale", area:"it",  loc:{it:"Toscana", en:"Tuscany", es:"Toscana"}, title:{it:"Tenuta storica", en:"Historic estate", es:"Finca histórica"}, beds:8, baths:7, price:{it:"Su richiesta", en:"On request", es:"Bajo petición"}, tone:"#D7C7A6" },
+  { demo:true, deal:"rent", area:"world", loc:{it:"Dubai · EAU", en:"Dubai · UAE", es:"Dubái · EAU"}, title:{it:"Residenza di lusso", en:"Luxury residence", es:"Residencia de lujo"}, beds:3, baths:4, price:{it:"Su richiesta", en:"On request", es:"Bajo petición"}, tone:"#E3D6C2" },
+  { demo:true, deal:"sale", area:"eu", loc:{it:"Ibiza · Spagna", en:"Ibiza · Spain", es:"Ibiza · España"}, title:{it:"Villa contemporanea", en:"Contemporary villa", es:"Villa contemporánea"}, beds:6, baths:6, price:{it:"€ 5 – 10 M", en:"€ 5 – 10 M", es:"€ 5 – 10 M"}, tone:"#CFDAD9" },
+  { demo:true, deal:"rent", area:"it",  loc:{it:"Roma · Centro storico", en:"Rome · Historic centre", es:"Roma · Centro histórico"}, title:{it:"Appartamento di rappresentanza", en:"Prestige apartment", es:"Apartamento de prestigio"}, beds:3, baths:2, price:{it:"Su richiesta", en:"On request", es:"Bajo petición"}, tone:"#DCCDB9" }
 ];
 
 /* ===================== TRADUZIONI ===================== */
 const EN = {
+  page_title:"Off Market Estates — Private real estate in Italy, Europe and worldwide",
+  sign_1:"Off market properties", sign_2:"- Exclusive and confidential -",
   fl_area:"Area", ar_it:"Italy", ar_eu:"Europe", ar_world:"Rest of the world",
   q_net_priv_s:"Do you accept collaboration with affiliated, selected agencies from our network?", q_net_priv_p:"Do you accept collaboration with affiliated, selected agencies from our network?",
   hint_net:"Network agencies are profiled and selected: they only bring you clients or properties genuinely in line with your request.",
@@ -771,18 +786,92 @@ const EN = {
   card_veil:"Reserved", card_more:"Request details", card_beds:"bedrooms", card_baths:"bathrooms", demo:"Example",
   deal_sale:"Sale", deal_rent:"Rental"
 };
-const IT_EXTRA = { card_veil:"Riservato", card_more:"Richiedi dettagli", card_beds:"camere", card_baths:"bagni", demo:"Esempio", deal_sale:"Vendita", deal_rent:"Locazione" };
+const ES = {
+  page_title:"Off Market Estates — Inmuebles reservados en Italia, Europa y el mundo",
+  sign_1:"Inmuebles off market", sign_2:"- Exclusivos y reservados -",
+  fl_area:"Área", ar_it:"Italia", ar_eu:"Europa", ar_world:"Resto del mundo",
+  q_net_priv_s:"¿Aceptas la colaboración de agencias afiliadas y seleccionadas de nuestra red?", q_net_priv_p:"¿Aceptas la colaboración de agencias afiliadas y seleccionadas de nuestra red?",
+  hint_net:"Las agencias de la red están evaluadas y seleccionadas: solo te proponen clientes o inmuebles que encajan realmente con tu solicitud.",
+  t_warehouse:"Nave / Comercial",
+  choose:"Selecciona…", t_apt:"Apartamento / Ático", t_pent:"Ático", t_villa:"Villa / Casa", t_office:"Oficina", t_shop:"Local comercial", t_hotel:"Hotel", t_build:"Edificio completo", t_business:"Negocio", t_estate:"Finca / Casa rural", t_land:"Terreno", t_comm:"Comercial",
+  d_buy:"Compra", d_rent_s:"Alquiler", fl_size_min:"Superficie mínima m²", fl_when:"Plazo", w_now:"Inmediato", w_6:"En 6 meses", w_12:"En 12 meses", w_later:"Más de 12 meses",
+  q_pay:"¿Cómo vas a comprar?", py_cash:"Fondos propios", py_mort:"Hipoteca por solicitar", py_ok:"Hipoteca ya aprobada", py_rent:"Busco en alquiler",
+  q_assisted:"¿Ya te asiste un profesional (agente o asesor)?", q_agency_offers:"¿Aceptas también propuestas de agencias y profesionales?", no_priv2:"No, solo particulares",
+  no_self:"No, para mí / la empresa", q_search_mandate:"¿Tienes un encargo de búsqueda firmado por el cliente?", q_cobroke_s:"¿Aceptas la colaboración de otras agencias de la red que tengan un inmueble adecuado?",
+  fs_contact:"Tus datos", fl_vat:"NIF-IVA / n.º de registro", fl_web:"Sitio web de la agencia", fs_search:"Qué buscas",
+  fl_for_client:"¿La búsqueda es para un cliente tuyo?", yes:"Sí", no:"No", maybe:"A valorar caso por caso", no_priv:"No, solo particulares",
+  fs_prop:"El inmueble", fl_country:"País", fl_city:"Ciudad / zona", fl_address:"Dirección (reservada, nunca se publica)",
+  fl_sqm:"Superficie m²", fl_rooms:"Estancias", fl_beds:"Dormitorios", fl_baths:"Baños", fl_cond:"Estado",
+  c_new:"Nuevo", c_reno:"Reformado", c_good:"Bueno / habitable", c_torenovate:"Para reformar",
+  fl_avail:"Disponibilidad", av_free:"Libre", av_rented:"Alquilado / en rentabilidad", av_owner:"Ocupado por el propietario",
+  fl_features:"Características (selecciona las que tenga)", ft_lift:"Ascensor", ft_terrace:"Terraza / balcón", ft_garden:"Jardín", ft_garage:"Garaje / aparcamiento", ft_pool:"Piscina", ft_view:"Vistas al mar / panorámicas", ft_furn:"Amueblado",
+  fl_price:"Precio / alquiler solicitado (€)", fs_terms:"Condiciones", q_owner:"¿Eres el propietario?", ow_yes:"Sí, propietario", ow_del:"Representante / familiar",
+  q_agency_now:"¿El inmueble ya está encargado a agencias?", md_no:"No", md_nonex:"Sí, sin exclusiva", md_ex:"Sí, en exclusiva",
+  q_pro_buyer:"¿Aceptas también compradores o inquilinos asistidos por un profesional (agente o asesor)?",
+  hint_probuyer:"Un comprador asistido por un profesional suele estar ya cualificado, con capacidad de compra verificada.",
+  fs_mandate:"Encargo y colaboración", q_mandate_type:"Tipo de encargo", mt_ex:"Exclusiva", mt_nonex:"Sin exclusiva", mt_signal:"Recomendación / sin encargo escrito",
+  q_mandate_exp:"Vencimiento del encargo", q_cobroke:"¿Aceptas la colaboración de otras agencias de la red que tengan el cliente adecuado?",
+  q_split:"Reparto de honorarios propuesto", sp_5050:"50% / 50%", sp_side:"Cada uno por su parte", sp_tbd:"A convenir",
+  fl_visibility:"Visibilidad en el sitio", vi_anon:"Ficha anónima (solo zona y tipo)", vi_none:"Sin ficha, solo contactos reservados",
+  hint_photos:"Las fotos, los planos y los documentos se te pedirán después del primer contacto.", fl_msg:"Notas / descripción", fl_budget:"Presupuesto máximo",
+  nav_how:"Cómo funciona", nav_props:"Inmuebles reservados", nav_who:"Particulares y profesionales", nav_cta:"Enviar solicitud",
+  hero_eyebrow:"Real estate reservado · Italia · Europa · Mundo",
+  hero_title:"Los mejores inmuebles <em>no están</em> en los portales.",
+  hero_lead:"Una red discreta que pone en contacto a propietarios, compradores y profesionales para compraventas y alquileres lejos de la publicidad. Ningún anuncio público, solo solicitudes cualificadas.",
+  hero_cta1:"Proponer un inmueble", hero_cta2:"Busco un inmueble",
+  hero_n1:"Máxima confidencialidad", hero_n2:"Solicitudes verificadas", hero_n3:"Red internacional",
+  hero_card_s:"Detalles solo bajo petición", hero_card_b:"Acceso reservado",
+  p1_t:"Confidencialidad", p1_d:"Ningún dato publicado en línea", p2_t:"Selección", p2_d:"Cada solicitud se verifica",
+  p3_t:"Tres áreas", p3_d:"Italia, Europa y resto del mundo", p4_t:"Colaboración", p4_d:"Abierto a particulares y agentes",
+  how_eyebrow:"Cómo funciona", how_title:"Tres pasos, cero exposición",
+  how_lead:"Los inmuebles nunca se publican al completo. La información se comparte solo entre partes verificadas y realmente interesadas.",
+  s1_t:"Envía tu solicitud", s1_d:"Propón un inmueble o cuéntanos qué buscas: zona, tipo, presupuesto. Solo lleva unos minutos.",
+  s2_t:"Verificación reservada", s2_d:"Cada solicitud se examina personalmente. Comprobamos seriedad, coherencia y documentación antes de avanzar.",
+  s3_t:"Encuentro a medida", s3_d:"Ponemos en contacto solo a partes compatibles y compartimos los detalles completos de forma controlada.",
+  who_eyebrow:"Para quién es", who_title:"Un solo lugar, dos entradas",
+  priv_eyebrow:"Particulares", priv_title:"Propietarios y compradores",
+  priv_lead:"Para quienes quieren vender, alquilar o comprar con discreción, sin exponer su inmueble ni su nombre.",
+  priv_1:"Vender sin anuncios públicos", priv_2:"Encontrar inmuebles que no están en el mercado", priv_3:"Contacto solo con compradores cualificados", priv_4:"Alquileres de prestigio reservados", priv_cta:"Acceso particulares",
+  pro_eyebrow:"Profesionales", pro_title:"Agentes, asesores y family offices",
+  pro_lead:"Una red de colaboración para compartir encargos reservados y encontrar el comprador adecuado para tus clientes.",
+  pro_1:"Compartir encargos off-market", pro_2:"Solicitudes de clientes compradores", pro_3:"Acuerdos de colaboración claros", pro_4:"Red de agencias en Italia, Europa y el mundo", pro_cta:"Acceso profesionales",
+  list_eyebrow:"Selección reservada", list_title:"Algunas oportunidades actuales",
+  list_lead:"Solo la información esencial. Las fotos, la dirección y los documentos se comparten tras verificar la solicitud.",
+  f_all:"Todos", f_sale:"Venta", f_rent:"Alquiler", f_it:"Italia", f_eu:"Europa", f_world:"Resto del mundo",
+  list_note:"Muchas otras oportunidades no se muestran ni siquiera de esta forma. Envíanos tu búsqueda.",
+  band_eyebrow:"¿Tienes un inmueble que proponer?", band_title:"Dale valor sin ponerlo en el escaparate.",
+  form_eyebrow:"Solicitud reservada", form_title:"Cuéntanos qué necesitas",
+  form_lead:"La información que envías nunca se publica y solo la ve quien gestiona la solicitud. Te responderemos personalmente.",
+  as_1:"Respuesta personal, no automática", as_2:"Tus datos y tu inmueble nunca se publican", as_3:"Acuerdo de confidencialidad disponible bajo petición",
+  fw_priv:"Soy particular", fw_pro:"Soy profesional", fi_search:"Busco", fi_prop:"Propongo",
+  fl_name:"Nombre y apellidos", fl_phone:"Teléfono / WhatsApp", fl_company:"Agencia / empresa", fl_where:"Localidad / País", fl_type:"Tipo de inmueble",
+  fl_deal:"Operación", d_sale:"Venta", d_rent:"Alquiler",
+  fl_privacy:"Doy mi consentimiento al tratamiento de mis datos personales conforme a la política de privacidad.",
+  fl_send:"Enviar solicitud reservada", fl_ok:"Gracias. Hemos recibido tu solicitud y la examinaremos personalmente.",
+  faq_title:"Preguntas frecuentes",
+  q1:"¿Qué significa \"off-market\"?", a1:"Son inmuebles en venta o alquiler que no se anuncian en los portales ni en los canales tradicionales. La información se comparte solo con personas seleccionadas.",
+  q2:"¿Mi inmueble será visible en línea?", a2:"No. Como máximo puede aparecer una ficha anónima con la zona general y el tipo, solo si lo autorizas. Las fotos y la dirección siguen siendo reservadas.",
+  q3:"Soy agente: ¿puedo colaborar?", a3:"Sí. La plataforma está abierta a los profesionales del sector. Tras una breve verificación podrás compartir encargos y solicitudes de tus clientes.",
+  q4:"¿En qué países trabajáis?", a4:"Los inmuebles se dividen en tres áreas: Italia, Europa y resto del mundo. Trabajamos con una red de agencias seleccionadas en cada área.",
+  q5:"¿Cuánto cuesta enviar una solicitud?", a5:"Enviar una solicitud es gratuito y sin compromiso. Las condiciones se acuerdan solo si hay un interés real.",
+  foot_lead:"Inmuebles reservados para particulares y profesionales, en Italia, en Europa y en el resto del mundo.",
+  foot_nav:"Navegación", foot_acc:"Acceso", foot_info:"Información", foot_terms:"Condiciones de uso", foot_rights:"Todos los derechos reservados",
+  card_veil:"Reservado", card_more:"Solicitar detalles", card_beds:"dormitorios", card_baths:"baños", demo:"Ejemplo",
+  deal_sale:"Venta", deal_rent:"Alquiler"
+};
+const IT_EXTRA = { page_title:document.title, card_veil:"Riservato", card_more:"Richiedi dettagli", card_beds:"camere", card_baths:"bagni", demo:"Esempio", deal_sale:"Vendita", deal_rent:"Locazione" };
 
 let lang = "it";
 const IT = {}; // testi originali italiani, letti dalla pagina
 document.querySelectorAll("[data-i18n]").forEach(el=>{ IT[el.dataset.i18n] = el.textContent; });
 document.querySelectorAll("[data-i18n-html]").forEach(el=>{ IT[el.dataset.i18nHtml] = el.innerHTML; });
 Object.assign(IT, IT_EXTRA);
-const t = k => (lang==="en" ? EN : IT)[k] ?? IT[k] ?? k;
+const t = k => ({en:EN, es:ES}[lang] || IT)[k] ?? IT[k] ?? k;
 
 function applyLang(l){
   lang = l;
   document.documentElement.lang = l;
+  document.title = t("page_title");
   document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-html]").forEach(el=>{ el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active", b.dataset.lang===l));
@@ -879,7 +968,7 @@ window.addEventListener("scroll",()=>document.querySelector("header").classList.
 document.getElementById("year").textContent = new Date().getFullYear();
 
 let saved = "it"; try{ saved = localStorage.getItem("ome_lang") || (navigator.language||"it").slice(0,2); }catch(e){}
-applyLang(saved==="en" ? "en" : "it");
+applyLang(["en","es"].includes(saved) ? saved : "it");
 syncPro();
 </script>
 </body>
